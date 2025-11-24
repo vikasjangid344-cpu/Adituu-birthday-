@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Adituu</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #fff3f8;
+        overflow: hidden;
+    }
+
+    .page {
+        width: 100%;
+        height: 100vh;
+        display: none;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        padding: 20px;
+        text-align: center;
+        animation: fadeIn 1s ease forwards;
+    }
+
+    @keyframes fadeIn {
+        from {opacity: 0;}
+        to {opacity: 1;}
+    }
+
+    .active {
+        display: flex;
+    }
+
+    h1 {
+        color: #ff4fa3;
+        font-size: 32px;
+        margin-bottom: 20px;
+    }
+
+    button {
+        margin-top: 25px;
+        padding: 12px 25px;
+        border: none;
+        background: #ff4fa3;
+        color: white;
+        border-radius: 8px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    img {
+        width: 260px;
+        max-width: 85%;
+        border-radius: 15px;
+        box-shadow: 0 0 20px rgba(255, 100, 150, 0.5);
+        animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+        from { box-shadow: 0 0 10px rgba(255, 120, 150, 0.4); }
+        to { box-shadow: 0 0 25px rgba(255, 80, 140, 0.8); }
+    }
+
+    p {
+        color: #444;
+        font-size: 17px;
+        max-width: 300px;
+        line-height: 1.5;
+        margin-bottom: 15px;
+    }
+</style>
+
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active" id="p1">
+    <h1>Happy Birthday Adituu</h1>
+    <p>Aaj ka din tumhare naam... chalo ek chhota sa surprise open karo.</p>
+    <button onclick="next(2)">Next</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="p2">
+    <img src="https://i.ibb.co/hpDyqDv/IMG-20240109-174230.jpg" alt="Her Photo">
+    <p>Tum hamesha yunhi khubsurat, soft aur bright raho...</p>
+    <button onclick="next(3)">Next</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="p3">
+    <h1>For You</h1>
+    <p>
+        Tumhari muskan sabse alag hai...  
+        Isliye yeh chhota sa page sirf tumhare liye banaya.  
+        Vinnu ki taraf se ek sincere wish:  
+        Tumhara har din pyaara ho.
+    </p>
+
+    <button onclick="next(1)">See Again</button>
+</div>
+
+<script>
+function next(n) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById("p" + n).classList.add('active');
+}
+</script>
+
+</body>
+</html>
